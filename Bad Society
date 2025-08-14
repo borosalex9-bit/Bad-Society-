@@ -1,0 +1,18 @@
+// File: app/page.tsx
+
+import Image from 'next/image'; import { useState } from 'react'; import { ShoppingCart, Car, User, LogOut, Menu, Search } from 'lucide-react'; import { Button } from '@/components/ui/button'; import { Card, CardContent, CardFooter, CardHeader, CardTitle } from '@/components/ui/card'; import { Input } from '@/components/ui/input'; import { Badge } from '@/components/ui/badge'; import { Tabs, TabsList, TabsTrigger } from '@/components/ui/tabs';
+
+const PRODUCTS = [ { id: 'svc-001', name: 'Pachet Detailing Premium', price: 799, category: 'Auto', img: '/images/car1.jpg', desc: 'Detailing complet interior/exterior.' }, { id: 'svc-002', name: 'Spalare & Ceara', price: 299, category: 'Auto', img: '/images/car2.jpg', desc: 'Spalare complet + ceara protectie 3 luni.' }, { id: 'merch-tee', name: 'Tricou BadSociety', price: 99, category: 'Merch', img: '/images/tee.jpg', desc: 'Tricou bumbac unisex cu logo.' }, { id: 'merch-hoodie', name: 'Hanorac BadSociety', price: 219, category: 'Merch', img: '/images/hoodie.jpg', desc: 'Hanorac gros cu print spate.' } ];
+
+const GALLERY = [ { id: 'g-1', src: '/images/gallery1.jpg', alt: 'Supercar rosu in showroom' }, { id: 'g-2', src: '/images/gallery2.jpg', alt: 'Volan interior' }, { id: 'g-3', src: '/images/gallery3.jpg', alt: 'Masina sport apus' }, { id: 'g-4', src: '/images/gallery4.jpg', alt: 'Motor curat dupa detailing' } ];
+
+export default function Home() { const [query, setQuery] = useState(''); const [category, setCategory] = useState('Toate'); const [cart, setCart] = useState({}); const [auth, setAuth] = useState({ loggedIn: false, email: '' });
+
+const filtered = PRODUCTS.filter(p => (category === 'Toate' || p.category === category) && p.name.toLowerCase().includes(query.toLowerCase()));
+
+const subtotal = Object.entries(cart).reduce((acc, [id, qty]) => { const product = PRODUCTS.find(p => p.id === id); return acc + (product ? product.price * qty : 0); }, 0);
+
+function addToCart(id) { setCart(prev => ({ ...prev, [id]: (prev[id] || 0) + 1 })); }
+
+return ( <div className="min-h-screen bg-white text-gray-900"> <header className="sticky top-0 z-50 border-b bg-white/80 backdrop-blur"> <div className="mx-auto max-w-7xl flex items-center justify-between p-4"> <div className="flex items-center gap-2"> <Car className="h-6 w-6" /> <span className="font-bold">BadSociety</span> <Badge variant="secondary" className="rounded-full">Minimal</Badge> </div> <div className="hidden md:flex items-center gap-2"> <Input placeholder="Cauta..." className="w-60" value={query} onChange={e => setQuery(e.target.value)} /> <Tabs value={category} onValueChange={setCategory
+
